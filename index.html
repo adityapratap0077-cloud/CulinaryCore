@@ -583,7 +583,7 @@
                                                 <p className="font-semibold text-white">{mealPlan[day].title}</p>
                                             </div>
                                         ) : (
-                                            <div className="text-center text-gray-500 border-2 border-dashed border-gray-600 rounded-md p-8">
+                                            <div className="text-center text-gray-400 border-2 border-dashed border-gray-600 rounded-md p-8">
                                                 <p>No meal planned.</p>
                                                 <button onClick={() => navigateTo('searchResults')} className="text-sm text-orange-400 font-semibold mt-2">Add a recipe</button>
                                             </div>
@@ -597,10 +597,10 @@
                                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-white"><span role="img" aria-label="Shopping Cart">🛒</span> Shopping List</h2>
                                 {shoppingList.length > 0 ? (
                                     <ul className="space-y-2 max-h-96 overflow-y-auto">
-                                        {shoppingList.map((item, i) => <li key={i} className="flex items-start text-gray-300"><input type="checkbox" className="mt-1.5 mr-3 h-5 w-5 rounded bg-gray-600 border-gray-500" /><span className="capitalize">{item.name} <span className="text-gray-500">({item.measures})</span></span></li>)}
+                                        {shoppingList.map((item, i) => <li key={i} className="flex items-start text-gray-300"><input type="checkbox" className="mt-1.5 mr-3 h-5 w-5 rounded bg-gray-600 border-gray-500" /><span className="capitalize">{item.name} <span className="text-gray-400">({item.measures})</span></span></li>)}
                                     </ul>
                                 ) : (
-                                    <p className="text-gray-500">Add recipes to your meal plan to generate a shopping list.</p>
+                                    <p className="text-gray-400">Add recipes to your meal plan to generate a shopping list.</p>
                                 )}
                             </div>
                         </div>
@@ -629,7 +629,7 @@
                         </nav>
                     </div>
                     {activeTab === 'box' && (recipeBox.length > 0 ? <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">{recipeBox.map(recipe => <RecipeCard key={recipe.id} recipe={recipe} navigateTo={navigateTo} />)}</div> : <div className="text-center p-8 bg-[#2a2a2a] rounded-lg border border-gray-700"><h3 className="text-xl font-semibold text-white">Your Recipe Box is empty.</h3></div>)}
-                    {activeTab === 'plan' && <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">{Object.entries(mealPlan).map(([day, recipe]) => <div key={day} className="bg-[#2a2a2a] p-4 rounded-lg shadow-md border border-gray-700"><h3 className="font-bold text-lg mb-2 text-white">{day}</h3>{recipe ? <div><img src={recipe.imageUrl} className="w-full h-32 object-cover rounded-md mb-2" /><p className="font-semibold text-white">{recipe.title}</p></div> : <div className="text-center text-gray-500 p-8"><p>Empty</p></div>}</div>)}</div>}
+                    {activeTab === 'plan' && <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">{Object.entries(mealPlan).map(([day, recipe]) => <div key={day} className="bg-[#2a2a2a] p-4 rounded-lg shadow-md border border-gray-700"><h3 className="font-bold text-lg mb-2 text-white">{day}</h3>{recipe ? <div><img src={recipe.imageUrl} className="w-full h-32 object-cover rounded-md mb-2" /><p className="font-semibold text-white">{recipe.title}</p></div> : <div className="text-center text-gray-400 p-8"><p>Empty</p></div>}</div>)}</div>}
                     {activeTab === 'reviews' && (userReviews.length > 0 ? <div className="space-y-4">{userReviews.map((review, i) => <div key={i} className="bg-[#2a2a2a] p-4 rounded-lg shadow-md border border-gray-700"><h3 className="font-bold text-white">{review.recipe.title}</h3><div className="flex items-center my-2">{[...Array(5)].map((_, j) => <span key={j} className={`text-2xl ${j < review.rating ? 'text-orange-400' : 'text-gray-600'}`}>★</span>)}</div><p className="text-gray-300">{review.comment}</p></div>)}</div> : <div className="text-center p-8 bg-[#2a2a2a] rounded-lg border border-gray-700"><h3 className="text-xl font-semibold text-white">You haven't written any reviews yet.</h3></div>)}
                 </div>
             );
